@@ -1,0 +1,137 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carta Keka de Matoi</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fce4ec;
+    }
+    .screen {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .active {
+      display: flex;
+    }
+    .password-screen {
+      flex-direction: column;
+    }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 60px);
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+    .key {
+      background-color: #f8bbd0;
+      border: none;
+      border-radius: 10px;
+      font-size: 20px;
+      padding: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .key:hover {
+      background-color: #f48fb1;
+    }
+    .input-display {
+      font-size: 24px;
+      margin-top: 20px;
+      letter-spacing: 8px;
+    }
+    .notepad {
+      background-color: #fff0f6;
+      border: 3px solid #f8bbd0;
+      padding: 20px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 500px;
+      text-align: left;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      line-height: 1.6;
+    }
+    .notepad h3 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+<div id="passwordScreen" class="screen password-screen active">
+  <h2>🔒 Enter password</h2>
+  <div class="input-display" id="inputDisplay">••••</div>
+  <div class="keypad">
+    <button class="key" onclick="enterDigit('1')">1</button>
+    <button class="key" onclick="enterDigit('2')">2</button>
+    <button class="key" onclick="enterDigit('3')">3</button>
+    <button class="key" onclick="enterDigit('4')">4</button>
+    <button class="key" onclick="enterDigit('5')">5</button>
+    <button class="key" onclick="enterDigit('6')">6</button>
+    <button class="key" onclick="enterDigit('7')">7</button>
+    <button class="key" onclick="enterDigit('9')">9</button>
+    <button class="key" onclick="enterDigit('8')">8</button>
+    <div></div>
+    <button class="key" onclick="enterDigit('0')">0</button>
+    <div></div>
+  </div>
+</div>
+<div id="notepadScreen" class="screen">
+  <div class="notepad">
+    <h3>📅 21 Septiembre de 2025 </h3>
+    <h4>💌 Querida Raquel </h4>
+    <p>
+     Está carta, es especial del 21 de Septiembre, por eso te la entrego hoy, pedí ayuda a la profe de computación para este regalo, obviamente me gusta todo hecho por mi mismo, seguramente te entregue otra el lunes.
+   </p>
+    <p>Cuando te dije que me gustas, me refería a que me gustas en todo aspecto, no me importa que me estés gritando o me reclames de algo porque esencialmente de eso trata tener una novia, es más que obvio que todos tenemos errores, o hacemos cosas por rabia, ya viste que hasta me pelee con el Carlos, y si, estoy dispuesto a quererte así, no me voy a enojar solo por un momento malo, no voy a abandonarte por una cosa que me hayas hecho y volviendo al ejemplo del Carlos, seguimos normal porque una pelea la tiene cualquiera.
+    </p>
+    <p>
+    Todo lo que escribí antes de esto lo hice el jueves y era más largo y en una carta pero ví que te enojaste conmigo o no me querías hablar entonces ya no te la podía entregar.
+    </p>
+    <p>
+  Yo no, soy ese tipo de persona que se queja por todo y eso implica también los mensajes de cambiar las posiciones o como lo insultaste a Derek, yo no me queje con nadie de eso, yo no te quise expulsar porque hasta cierto punto tu tienes mucha más voz y liderazgo que yo, por eso también no te dije nada sobre el teatro porque realmente fue una de las mejores formas de dirigir un teatro con este tipo de personas, eso también demuestra tu carácter, que no te dejas ningunear solo por una queja o los comentarios de una persona, eso te hace Keka, eso te hace la chica a la que tanto quiero.
+    </p>
+    <p>
+      Otra cosa que también me dijo el Alex esque piensas que me estás haciendo daño, cuando es todo lo contrario, porque con solo hablarme soy feliz, otra cosa es que tampoco me rechazaste porque en ningún momento te dije que seas mi novia, no entiendo de donde puedes decir que me estás rechazando 3 veces, te dije que no quiero novia, solo te dije que me gustas y mucho, no entiendo donde lo malinterpretaste.
+    </p>
+    <p>
+  Bueno, creo que lo hiciste excelente, tanto tu trabajo organizando el teatro como en el baile, que siempre hay algún que otro error pero desde mi punto de vista no es para tanto, porque yo tuve más errores, muchos más errores.
+    </p>
+    <p>
+      Te quiero mucho keka, si dije algo malo es mejor que lo solucionemos, espero te guste este regalo porque hacer códigos en html es algo que me gusta pero es muy tedioso. Amando hacer este tipo de cosas para ti. 
+    </p>
+    <p>
+      <a href="https://te-deseo-feliz-21-de-septiembre.netlify.app/"> Flores Para Ti </a>
+    </p>
+  </div>
+</div>
+<script>
+  const correctPassword = '2203';
+  let input = '';
+  function enterDigit(digit) {
+    if (input.length < 4) {
+      input += digit;
+    }
+    const display = document.getElementById('inputDisplay');
+    display.textContent = input.padEnd(4, '•');
+    if (input.length === 4) {
+      if (input === correctPassword) {
+        document.getElementById('passwordScreen').classList.remove('active');
+        document.getElementById('notepadScreen').classList.add('active');
+      } else {
+        alert('Contraseña incorecta, intenta de nuevo');
+        input = '';
+        display.textContent = '••••';
+      }
+    }
+  }
+</script>
+</body>
+</html>
